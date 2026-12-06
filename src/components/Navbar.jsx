@@ -19,11 +19,11 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#D98A1C]/20 bg-[#FBF7F0]/95 backdrop-blur-md">
       {/* Top announcement bar */}
-      <div className="bg-[#3A0E14] px-4 py-1.5 text-center text-xs font-medium tracking-wide text-[#FBF7F0]">
+      <div className="bg-[#3A0E14] px-3 py-1 text-center text-[11px] font-medium leading-snug tracking-wide text-[#FBF7F0] sm:px-4 sm:py-1.5 sm:text-xs">
         {settings.announcementText}
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-3 lg:px-8">
         <Link to="/" className="focus:outline-none" onClick={() => setMobileOpen(false)}>
           <BrandLogo variant="dark" size="md" showTagline />
         </Link>
@@ -48,7 +48,7 @@ export default function Navbar() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           {currentUser ? (
             <div className="hidden items-center gap-2 sm:flex">
               <Link
@@ -88,7 +88,7 @@ export default function Navbar() {
 
           <Link
             to="/shop?wishlist=true"
-            className="relative inline-flex items-center justify-center rounded-full border border-[#3A0E14]/15 bg-white/70 p-2.5 text-[#3A0E14] transition hover:border-[#8B1E2B]/40 hover:bg-[#F3EAD8]"
+            className="relative inline-flex items-center justify-center rounded-full border border-[#3A0E14]/15 bg-white/70 p-2 text-[#3A0E14] transition hover:border-[#8B1E2B]/40 hover:bg-[#F3EAD8] sm:p-2.5"
             aria-label="Wishlist"
             title="Saved items"
           >
@@ -103,12 +103,12 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="relative inline-flex items-center gap-2 rounded-full bg-[#3A0E14] px-4 py-2 text-sm font-medium text-[#FBF7F0] shadow-sm transition hover:bg-[#8B1E2B]"
+            className="relative inline-flex items-center gap-1.5 rounded-full bg-[#3A0E14] px-2.5 py-1.5 text-xs font-medium text-[#FBF7F0] shadow-sm transition hover:bg-[#8B1E2B] sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"
             aria-label="Open Cart"
           >
-            <ShoppingBag className="h-4 w-4 text-[#D98A1C]" />
+            <ShoppingBag className="h-3.5 w-3.5 text-[#D98A1C] sm:h-4 sm:w-4" />
             <span className="hidden sm:inline">Cart</span>
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D98A1C] px-1.5 text-xs font-bold text-[#3A0E14]">
+            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D98A1C] px-1 text-[11px] font-bold text-[#3A0E14] sm:h-5 sm:min-w-5 sm:px-1.5 sm:text-xs">
               {totals.itemCount}
             </span>
           </button>
@@ -116,7 +116,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg border border-[#3A0E14]/15 p-2 text-[#3A0E14] lg:hidden"
+            className="inline-flex items-center justify-center rounded-lg border border-[#3A0E14]/15 p-1.5 text-[#3A0E14] sm:p-2 lg:hidden"
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

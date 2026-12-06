@@ -42,7 +42,7 @@ export default function FlavorQuiz() {
   };
 
   return (
-    <section className="rounded-3xl border border-[#D98A1C]/35 bg-gradient-to-br from-[#3A0E14] to-[#56151E] p-6 text-[#FBF7F0] shadow-lg sm:p-8">
+    <section className="rounded-2xl border border-[#D98A1C]/35 bg-gradient-to-br from-[#3A0E14] to-[#56151E] p-4 text-[#FBF7F0] shadow-lg sm:rounded-3xl sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-2 rounded-full bg-[#D98A1C]/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#D98A1C]">
           <Sparkles className="h-3.5 w-3.5" />
@@ -78,17 +78,17 @@ export default function FlavorQuiz() {
             </div>
           </div>
 
-          <h3 className="mt-3 font-display text-2xl font-bold sm:text-3xl">
+          <h3 className="mt-3 font-display text-xl font-bold sm:text-3xl">
             {FLAVOR_QUIZ_QUESTIONS[step].question}
           </h3>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          <div className="mt-4 grid gap-2.5 sm:mt-5 sm:grid-cols-3 sm:gap-3">
             {FLAVOR_QUIZ_QUESTIONS[step].options.map((opt) => (
               <button
                 key={opt.label}
                 type="button"
                 onClick={() => handleSelect(opt.tag)}
-                className="rounded-xl border border-[#FBF7F0]/20 bg-[#FBF7F0]/5 p-4 text-left text-sm font-medium text-[#FBF7F0] transition hover:border-[#D98A1C] hover:bg-[#D98A1C]/15"
+                className="rounded-xl border border-[#FBF7F0]/20 bg-[#FBF7F0]/5 p-3 text-left text-xs font-medium text-[#FBF7F0] transition hover:border-[#D98A1C] hover:bg-[#D98A1C]/15 sm:p-4 sm:text-sm"
               >
                 {opt.label}
               </button>

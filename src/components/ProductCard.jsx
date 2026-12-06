@@ -25,12 +25,12 @@ export default function ProductCard({ product }) {
         </Link>
 
         {outOfStock ? (
-          <span className="absolute left-3 top-3 rounded-full bg-rose-900/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#FBF7F0]">
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-rose-900/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FBF7F0] sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-[11px]">
             Out of Stock
           </span>
         ) : (
           product.badge && (
-            <span className="absolute left-3 top-3 rounded-full bg-[#3A0E14]/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#FBF7F0]">
+            <span className="absolute left-2.5 top-2.5 rounded-full bg-[#3A0E14]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FBF7F0] sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-[11px]">
               {product.badge}
             </span>
           )
@@ -40,7 +40,7 @@ export default function ProductCard({ product }) {
           type="button"
           onClick={() => toggleWishlist(product.id)}
           aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full shadow-sm transition ${
+          className={`absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full shadow-sm transition sm:right-3 sm:top-3 sm:h-9 sm:w-9 ${
             wishlisted
               ? 'bg-[#8B1E2B] text-[#FBF7F0]'
               : 'bg-[#FBF7F0]/90 text-[#3A0E14] hover:bg-white'
@@ -50,8 +50,8 @@ export default function ProductCard({ product }) {
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-2 text-xs text-[#8B1E2B]">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <div className="flex items-center justify-between gap-2 text-[11px] text-[#8B1E2B] sm:text-xs">
           <span className="font-semibold uppercase tracking-wider">{product.category}</span>
           <span className="inline-flex items-center gap-1 font-medium text-[#2A1115]">
             <Star className="h-3.5 w-3.5 fill-[#D98A1C] text-[#D98A1C]" />
@@ -59,22 +59,24 @@ export default function ProductCard({ product }) {
           </span>
         </div>
 
-        <Link to={`/product/${product.slug}`} className="mt-2">
-          <h3 className="font-display text-2xl font-bold leading-snug text-[#3A0E14] transition group-hover:text-[#8B1E2B]">
+        <Link to={`/product/${product.slug}`} className="mt-1.5 sm:mt-2">
+          <h3 className="font-display text-xl font-bold leading-snug text-[#3A0E14] transition group-hover:text-[#8B1E2B] sm:text-2xl">
             {product.name}
           </h3>
         </Link>
 
-        <p className="mt-1.5 line-clamp-2 text-sm text-[#2A1115]/75">{product.subtitle}</p>
+        <p className="mt-1 line-clamp-2 text-xs text-[#2A1115]/75 sm:mt-1.5 sm:text-sm">
+          {product.subtitle}
+        </p>
 
         {/* Pack weight / combo pills */}
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4">
           {product.variants.map((v, idx) => (
             <button
               key={v.weight}
               type="button"
               onClick={() => setSelectedIdx(idx)}
-              className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+              className={`rounded-lg border px-2 py-0.5 text-[11px] font-medium transition sm:px-2.5 sm:py-1 sm:text-xs ${
                 idx === selectedIdx
                   ? 'border-[#3A0E14] bg-[#3A0E14] text-[#FBF7F0]'
                   : 'border-[#3A0E14]/15 bg-[#FBF7F0] text-[#2A1115] hover:border-[#D98A1C]'
@@ -85,7 +87,7 @@ export default function ProductCard({ product }) {
           ))}
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+        <div className="mt-auto flex items-center justify-between gap-3 pt-3.5 sm:pt-5">
           <div>
             <div className="flex items-baseline gap-2">
               <span className="text-lg font-bold text-[#3A0E14]">₹{variant.price}</span>
