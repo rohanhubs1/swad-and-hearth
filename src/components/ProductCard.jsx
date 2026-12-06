@@ -12,7 +12,7 @@ export default function ProductCard({ product }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#3A0E14]/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D98A1C]/45 hover:shadow-lg">
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#F3EAD8]">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#F3EAD8] sm:aspect-[4/3]">
         <Link to={`/product/${product.slug}`} className="block h-full w-full">
           <img
             src={product.image}
