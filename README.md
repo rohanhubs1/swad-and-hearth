@@ -19,9 +19,11 @@ All data (cart, wishlist, orders, promo codes, user accounts, and admin updates)
 - **Customer Portal (`/account`)**: Profile, saved addresses (add, delete, set default), order history with live status badges, and wishlist.
 - **Admin Dashboard (`/admin`)**: Overview metrics, product CRUD with stock toggle, order status management, promo code management, customer directory, contact inquiries, and store settings.
 
-## Getting Started
+## Run Locally
 
 ```bash
+git clone <your-repo-url>
+cd swad-and-hearth
 npm install
 npm run dev
 ```
@@ -37,15 +39,3 @@ npm run build
 - **Customer**: `customer@swadandhearth.example` / `demo123`
 - **Admin**: `admin@swadandhearth.example` / `admin123`
 - **Promo Code**: `SWAD10` (10% off)
-
-## Project Structure
-
-```text
-public/
-  images/          Product photos and brand emblem
-src/
-  components/      Navbar, Footer, CartDrawer, ProductCard, FlavorQuiz, ProtectedRoute
-  context/         StoreContext (localStorage state and actions)
-  data/            Product catalog and initial seed data
-  pages/           Home, Shop, ProductDetail, Story, Ingredients, Contact, Checkout, Login, Register, Account, Admin
-```
