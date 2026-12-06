@@ -1,0 +1,23 @@
+{
+  "name": "swad-and-hearth",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Swad & Hearth — Traditional Indian Thekua & Festive Gujiya",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@vitejs/plugin-react": "^4.5.0",
+    "tailwindcss": "^4.1.7"
+  }
+}
